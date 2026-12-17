@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>408 · 2027 考前预测与易错点练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1c3438;font:16px/1.78 "Microsoft YaHei",sans-serif}button,select,textarea,input{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid #ccd6d1;border-radius:8px;padding:6px 13px}button:hover,select:hover{border-color:#007365}button:focus-visible,textarea:focus-visible{outline:3px solid #dda447}button.sel,.dark{background:#075c53;color:#fff;border-color:#075c53}header{background:#113b3a;color:#fff}header>div,main,footer{width:min(1060px,94%);margin:auto}header>div{padding:25px 0 23px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1{letter-spacing:1px;line-height:1.35;font-size:clamp(23px,4vw,32px);margin:3px 0 7px}h2{font-size:21px;line-height:1.5;margin:6px 0 12px}h3{font-size:17px;margin:8px 0}small{font-size:13px;letter-spacing:.4px}header small{color:#b6e1cf}#score{font-size:15px;min-width:215px}progress{width:100%;display:block;accent-color:#eac278;height:8px;margin-top:6px}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:19px 0}#body{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}aside,article{background:#fff;border:1px solid #d8ded8;border-radius:13px;padding:18px;min-width:0}article{padding:clamp(16px,3vw,30px);margin-bottom:15px}aside{padding:13px}aside button{border:0;display:block;width:100%;text-align:left;padding:9px 7px;font-size:14px}#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#grid button{text-align:center;font-size:14px;padding:6px 0;background:#f0f3ef}#grid button.sel{background:#075c53}#grid button.todo{background:#ffedcb;color:#914400}#grid button.done{background:#dbf0e7;color:#14594f}small,.muted{color:#526963}p{white-space:pre-line;margin:.7em 0}a{color:#075c53}footer{padding:20px 0 35px;font-size:14px}details{border-top:1px solid #dce4dd;padding:10px 0}summary{cursor:pointer;font-weight:bold}.pill{display:inline-block;background:#e8f1ea;color:#175947;padding:2px 9px;border-radius:5px;font-size:13px;font-weight:bold}pre{border-radius:8px;overflow:auto;background:#f3f5ef;padding:13px;font:14px/1.65 Consolas,"Microsoft YaHei",monospace;tab-size:4}textarea{display:block;width:100%;min-height:110px;padding:12px;border:1px solid #becbc7;border-radius:8px;resize:vertical}input{max-width:72px}.opt{display:flex;gap:13px;width:100%;text-align:left;padding:11px 14px;margin:9px 0;line-height:1.65}.opt b{color:#176155}.opt.sel b{color:white}.opt.y{background:#e1f4e8;color:#144c34;border-color:#439967}.opt.n{background:#ffebe3;color:#922d18;border-color:#cd8568}.answer{padding:15px 20px;background:#eef7f2;border-left:4px solid #12826b;border-radius:4px;margin-top:18px}.answer pre{background:#fff}.intro{padding:12px 16px;background:#f9f3e1;border-radius:8px;font-size:15px}.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.links button{font-size:14px}.sp{margin-left:auto}.strip{font-size:14px}.sep{border-top:1px solid #dde3dd;padding-top:16px}#paper{display:none}.note p{margin:14px 0}button:disabled{opacity:1;cursor:default}#display{min-width:0}#save{font-size:13px}.stat{padding:6px 0;border-bottom:1px solid #dde3dd}.stat b{float:right}
+@media(max-width:740px){#body{grid-template-columns:1fr;gap:12px}#grid{grid-template-columns:repeat(10,1fr)}#nav{display:flex;flex-wrap:wrap}#nav button{width:auto;flex:1 1 46%;font-size:13px}header>div{padding:15px 0;gap:5px}#score{width:100%}aside{padding:8px}.bar{gap:6px;margin:12px 0}button,select{padding:6px 8px;font-size:14px}.answer{padding:10px}pre{font-size:12px}#grid button{font-size:12px}.sp{margin-left:0}}
+@media print{@page{size:A4;margin:15mm}body{background:white;color:#111;font:11pt/1.6 "Microsoft YaHei",sans-serif}header,main,footer{display:none}#paper{display:block}#paper section{break-inside:avoid;padding:6px 0;border-bottom:1px solid #aaa}#paper .big{break-before:page;break-inside:auto}#paper .big h2{margin-top:0}#paper pre{white-space:pre-wrap;font-size:10pt;line-height:1.45;padding:5px}#paper p{margin:4pt 0}h2{font-size:14pt}h1{font-size:18pt}}
+</style>
+<header><div><div><small>2027 研考　 /　 408 计算机学科专业基础</small><h1>从错题出发的考前预测</h1><small>8 组考点　·　40 道单选　·　7 道综合　·　150 分</small></div><div id="score"></div></div></header>
+<main><div class="bar" id="tools"></div><div id="body"><aside id="side"></aside><div id="display"></div></div></main>
+<footer><details><summary>选题依据与近五年真题对照</summary><p>优先顺序取自常见的易错概念，以及一道题中需要连续做出多个判断的地方。题号与分值按四科分配。本卷为原创预测，题目中的模型和评分点以题面为准。</p><div id="history"></div></details><div class="bar"><button onclick="printAll(0)">打印空白试卷</button><button onclick="printAll(1)">打印答案与解析</button><button onclick="printAll(2)">打印考点笔记</button><button onclick="resetAll()">清空记录</button><span id="save" class="sp"></span></div></footer>
+<div id="paper"></div>
+<script>
+const data={
+ "mc": [
+  [
+   "链表边界",
+   "带头结点的非循环双链表至少含一个数据结点。p 指向待删数据结点，a=p→prior，b=p→next。释放 p 前，哪段操作对所有位置均正确？",
+   "a→next=b；b→prior=a",
+   "a→next=b；若 b 非空则 b→prior=a",
+   "若 b 非空才同时修改 a→next 和 b→prior",
+   "只需修改 b→prior",
+   "B",
+   "首个数据结点也有头结点作前驱，所以 a 非空。若 p 是尾结点，b 为空，仍要令 a→next 为空。把“只有一个数据结点”代入就能排除其余选项。"
+  ],
+  [
+   "栈的禁形",
+   "1 至 6 依次入一个栈，入栈和出栈可以交错。下列哪个出栈序列不可能得到？",
+   "3 2 1 6 5 4",
+   "2 4 3 1 5 6",
+   "4 2 3 1 6 5",
+   "2 1 5 4 6 3",
+   "C",
+   "4 弹出时，3 压在 2 上方，不能先出 2。一般条件为存在 i＜j＜k 且 Pᵢ＞Pₖ＞Pⱼ。三个数可以不相邻。验证合法序列时，若目标尚未入栈，就一路压到目标。"
+  ],
+  [
+   "二叉树与森林",
+   "三棵非空有序树组成森林，共 14 个结点，其中原树叶结点共 8 个。按左孩子右兄弟法转换成一棵二叉树，非空右指针有几个？",
+   "5",
+   "6",
+   "7",
+   "8",
+   "C",
+   "原森林有 14−8=6 个非叶结点，各产生一条左孩子边。结果是一棵 14 结点的二叉树，共 13 条边，右边数为 13−6=7。三棵树根之间的两条右边也要计入。"
+  ],
+  [
+   "B 树下溢",
+   "4 阶 B 树的根为 [20,40]，三个孩子都是最底层关键字结点，依次为 [5]、[25,30]、[50]。删除 5 后按能借先借原则调整，根为哪一个？",
+   "[25,40]",
+   "[30,40]",
+   "[20,40]",
+   "[40]",
+   "A",
+   "非根结点至少 ⌈4/2⌉−1=1 个关键字。左孩子空了，右邻有两个。父键 20 下移，邻居最小键 25 上移。借的过程要经过父结点。"
+  ],
+  [
+   "散列与逻辑删除",
+   "长度 7 的线性探测表，H(k)=k mod 7。依次插入 6、13、20、1，再逻辑删除 13。查找 27 直到确认失败，探测了几个槽位？",
+   "2",
+   "3",
+   "4",
+   "5",
+   "D",
+   "6→0→1→2→3。0 为删除标记，1 存 20，2 存 1，3 才是从未使用的空槽。题目数探测槽位，包括删除槽和终止空槽。若只数与有效关键字的比较，则是 3 次。"
+  ],
+  [
+   "插入排序",
+   "直接插入排序按升序处理 2，5，7，4，6。不设哨兵，从后向前比较，只计关键字间的比较。插入 4 和 6 两趟共比较几次？",
+   "3",
+   "4",
+   "5",
+   "6",
+   "C",
+   "4 依次与 7、5、2 比较，共 3 次。6 与 7、5 比较，共 2 次。停止时那次不满足移动条件的关键字比较也算。移动次数只有 3 次。"
+  ],
+  [
+   "哈夫曼树",
+   "权值为 2、3、4、7、8 的五个字符用二进制哈夫曼编码。加权平均码长是多少？",
+   "2",
+   "53/24",
+   "2.25",
+   "2.4",
+   "B",
+   "每次合并最小的两项，合并权值为 5、9、15、24。WPL=53，表示按给定频次编码共用 53 位。字符总数为 24，所以每个字符平均占 53/24 位。"
+  ],
+  [
+   "图的遍历",
+   "简单无向图有 9 个顶点、10 条边且有 3 个连通分量。对全图做 DFS，遍历森林中有多少条树边和非树边？每条无向边只计一次。",
+   "6 和 4",
+   "7 和 3",
+   "8 和 2",
+   "6 和 5",
+   "A",
+   "一个含 v 个顶点的连通分量生成 v−1 条树边。各分量相加得到 9−3=6，剩下 10−6=4。孤立点也算一个分量。"
+  ],
+  [
+   "最短路与生成树",
+   "无向连通图的边为 AB=2、AC=3、BC=2、BD=5、CD=1。从 A 出发，Dijkstra 刚确定 B 后，到 C、D 的暂定距离分别是多少？",
+   "2、5",
+   "3、5",
+   "4、7",
+   "3、7",
+   "D",
+   "经 B 到 C 的路径长为 2+2=4，原值 3 更小。到 D 暂为 2+5=7。Prim 才会用单条边权 2、5 更新候选边。继续确定 C 后，D 的距离才降至 4。"
+  ],
+  [
+   "堆排序",
+   "对序列 4，9，6，2，7，5 自底向上建大根堆，标准下滤完成后的层序序列为哪项？",
+   "9，7，6，4，2，5",
+   "9，7，6，2，4，5",
+   "9，6，7，2，4，5",
+   "9，7，5，2，4，6",
+   "B",
+   "从最后一个分支结点依次下滤，6 和 9 均无须移动。4 先与较大的孩子 9 交换，再与 7 交换。题目指定建堆过程，仅验证堆序无法唯一选出。"
+  ],
+  [
+   "外部排序",
+   "有 17 个有序初始归并段，长度相同。采用最多 4 路的平衡归并，至少需几趟归并？若按严格 4 叉最佳归并树构造，应补几个零长度段？",
+   "2、1",
+   "3、1",
+   "3、2",
+   "4、2",
+   "C",
+   "平衡归并的段数为 17→5→2→1。满 4 叉树的叶数满足 (叶数−1) mod 3=0，17 补至 19，要加两个虚段。两个问题分别看趟数和树的度数关系。"
+  ],
+  [
+   "ISA 与实现",
+   "两台处理器实现同一套 ISA。在 ISA 已明确规定指令编码、通用寄存器和精确异常语义的情况下，哪项可由两台处理器独立决定？",
+   "加法指令的目的寄存器字段位置",
+   "缺页后供重启使用的断点语义",
+   "软件可见通用寄存器的编号",
+   "分支预测表的组织方式",
+   "D",
+   "汇编器编码指令、操作系统恢复执行都要遵守 ISA。分支预测表、流水级数、乘法器结构是实现细节。系统程序员可见的行为也算，不能只看普通用户程序。"
+  ],
+  [
+   "补码标志",
+   "8 位加法器执行 9AH+E7H，结果、CF、OF 依次为哪项？",
+   "81H，1，0",
+   "81H，0，1",
+   "81H，1，1",
+   "81H，0，0",
+   "A",
+   "十六进制低位 A+7=11H，高位 9+E+1=18H，和为 181H。无符号有进位，CF=1。有符号为 −102−25=−127，可表示，OF=0。"
+  ],
+  [
+   "浮点舍入",
+   "IEEE 754 单精度按就近舍入、中间值取偶数。精确实数 1+3×2⁻²⁴ 转成 float，机器数是多少？",
+   "3F800000H",
+   "3F800001H",
+   "3F800002H",
+   "3F800003H",
+   "C",
+   "在 [1,2) 内相邻数间隔 2⁻²³，目标在第 1 格与第 2 格之间的正中间。保留部分末位为 1，舍去部分为 1000…，向上舍到末位为 0 的第 2 格。1+2⁻²⁴ 则舍到 1。"
+  ],
+  [
+   "总线带宽",
+   "64 位总线，时钟 250 MHz，每周期传 2 次。一次事务第 1 周期发地址，第 2～4 周期等待，第 5～8 周期连续送数。理论峰值和本次有效传输率依次为多少 GB/s？按十进制计。",
+   "2、1",
+   "4、2",
+   "4、4",
+   "8、4",
+   "B",
+   "峰值为 8 B×2×250 MHz=4 GB/s。本次传 4×2×8=64 B，耗时 8×4 ns=32 ns，有效传输率 2 GB/s。传送次数、传数据用的周期数、整个事务用的周期数分别是 8、4、8。"
+  ],
+  [
+   "按字节编址",
+   "按字节编址，数据总线宽 32 位。每次总线数据传送只能读一个按 4 B 对齐的 32 位字，允许非对齐读。不考虑 Cache，读首地址为 1003H 的 16 位数，至少需几次数据传送？",
+   "1",
+   "2",
+   "3",
+   "4",
+   "B",
+   "这两个字节在 1003H 和 1004H，分别属于 1000H～1003H 与 1004H～1007H。一个地址对应 1 B，一次传送能覆盖对齐的 4 B。若首地址为 1002H，只需一次。"
+  ],
+  [
+   "TLB 有效位",
+   "页大小 4 KB，TLB 共 16 项、4 路组相联，VPN 低位选组。当前进程 VPN=16H 的页表项 P=0，TLB 已同步且无其他地址空间条目。哪项不可能出现在第 2 组？",
+   "Tag=05H，V=0",
+   "Tag=06H，V=1",
+   "Tag=16H，V=1",
+   "Tag=05H，V=1",
+   "D",
+   "16 项÷4 路=4 组，组号占 2 位。16H=十进制 22=5×4+2。第 2 组 Tag=05H 才对应目标页。P=0 后禁止留下有效映射，失效项内的旧位串可保留。"
+  ],
+  [
+   "数据通路",
+   "一个 32×32 位寄存器组有两个组合读端口、一个时钟沿写端口。读端由 MUX 实现，写端由译码器和写使能实现。下列说法正确的是哪项？",
+   "每个读地址需 32 位",
+   "RegWr=0 时两个读端口均不能输出",
+   "写地址经 5→32 译码，与 RegWr 共同决定哪个寄存器被改写",
+   "写回 MUX 选中 ALU 就必定写入",
+   "C",
+   "每端的寄存器编号只需 5 位。读要从 32 份值中选一份，写要从 32 个位置中使能一个。RegWr 管能不能写，RegDst 管写到哪，RegWsrc 管写什么。"
+  ],
+  [
+   "流水线周期",
+   "一个五段单发射流水线从空开始，顺序完成 20 条指令。执行中数据相关额外停顿 3 拍，分支额外损失 2 拍，二者不重叠。总周期数及这段程序的 CPI 分别为多少？",
+   "25、1.25",
+   "29、1.45",
+   "30、1.50",
+   "100、5",
+   "B",
+   "第一条需 5 拍，后 19 条理想再花 19 拍，加 5 拍罚时，共 29 拍。CPI=29/20。理想单发射的稳态吞吐率与有限序列平均 CPI 要分开。"
+  ],
+  [
+   "DMA 与中断",
+   "DMA 采用周期挪用，每获一次总线只能传 32 位。输入 2 KiB，整批结束时才发一次中断，无重试。总线获准次数与完成中断次数各为多少？",
+   "512、1",
+   "512、512",
+   "2048、1",
+   "1、1",
+   "A",
+   "每次获准送 4 B，2048/4=512。DMA 向总线仲裁机构申请使用权；本题整批完成才向 CPU 发一次中断。每次总线事务结束不会自动形成外部中断。"
+  ],
+  [
+   "寻址与符号扩展",
+   "按字节编址，32 位地址。装入指令有效地址为 R[b]+SignExt(imm12)，R[b]=00002000H，imm12=FFCH，偏移以字节计。有效地址是多少？",
+   "00002FFCH",
+   "00002004H",
+   "00001FF0H",
+   "00001FFCH",
+   "D",
+   "12 位补码 FFC 对应 −4，符号扩展成 FFFFFFFCH。2000H−4=1FFCH。偏移以字节计，读 32 位也不再乘 4。"
+  ],
+  [
+   "Cache 写策略",
+   "某 Cache 采用写回、写分配。一次写缺失需要替换一条有效的脏行，按整块调入后再改写，不计其他流量。主存发生哪些操作？",
+   "只读新块",
+   "只写旧块",
+   "写旧块并读新块",
+   "写旧块、读新块、立即写新块",
+   "C",
+   "脏表示旧块与主存不一致，要写回。写分配要求调入新块。CPU 随后改 Cache 并置脏位，写回策略下不用立即把新块写入主存。"
+  ],
+  [
+   "中断响应与处理",
+   "用户进程执行时收到可响应的外部中断。按 408 的中断模型，以下哪项由中断服务程序执行？",
+   "使 CPU 从用户态进入内核态",
+   "保存返回所必需的断点并转到入口",
+   "将设备接口数据寄存器的字符读入内核缓冲区",
+   "把外设刚送来的字符锁存到接口的数据寄存器",
+   "C",
+   "设备接口先接收数据。CPU 硬件完成中断响应并进入内核态。服务程序开始执行后才读接口、放入内核缓冲区、按需唤醒进程。进入中断处理程序前，CPU 已具备特权。"
+  ],
+  [
+   "MMU 与异常",
+   "按硬件查页表、TLB 缓存权限的模型，用户态执行写指令时 TLB 命中，页有效且允许用户读但禁止写。接下来发生什么？",
+   "硬件检测写保护违例并转入内核的异常处理程序",
+   "TLB 命中使写操作可直接完成",
+   "操作系统每次访存先检查权限",
+   "必定从外存调入此页再重试",
+   "A",
+   "权限要匹配当前特权级和本次访问类型。TLB 命中仍要检查权限。页面在内存且只读，不能直接写。写时复制可由操作系统另行处理，题中不能推出必定读盘。"
+  ],
+  [
+   "进程状态与调度",
+   "单核系统，P 因读键盘阻塞，Q 运行。字符到达后中断程序唤醒 P，返回前未发生调度。返回后 P、Q 的状态分别是什么？",
+   "运行、就绪",
+   "就绪、运行",
+   "阻塞、运行",
+   "就绪、阻塞",
+   "B",
+   "唤醒使阻塞变为就绪。中断可以打断 Q 并返回 Q，中断处理期间无须把 Q 变成阻塞态。P 只有获得 CPU 才进入运行态。"
+  ],
+  [
+   "线程与内核栈",
+   "同一进程内两个一对一映射的线程同时在不同核执行。哪组资源在二者间共享？",
+   "用户栈、PC",
+   "内核栈、寄存器现场",
+   "线程局部存储、用户栈",
+   "进程页表、堆、进程打开的文件描述符表",
+   "D",
+   "同一进程共享地址空间、堆和进程级资源。各线程独立保存执行现场，有自己的用户栈和内核栈。用户栈各自使用，但在同一地址空间内不天然隔离。"
+  ],
+  [
+   "多级页表",
+   "三级页表的三级索引均为 9 位，页内偏移 12 位，每项 8 B。按需建立页表，当前仅映射虚页 511、512 和 513。包括根页表在内共需几个页表页？",
+   "3",
+   "4",
+   "5",
+   "6",
+   "B",
+   "每张末级表管理 512 页。511 属于第 0 张，512、513 属于第 1 张。三页共享同一张根表和一张中间表，共 1+1+2=4。只问末级表就答 2。"
+  ],
+  [
+   "最少页框数",
+   "机器支持一条指令执行过程中重启时需同时驻留所有相关页。指令本身可能跨两页，有一个间接地址字和最终操作数，二者各不跨页，所有页可互异。不计页表页，最坏情况下至少分配多少个页框才能保证该指令完成？",
+   "1",
+   "2",
+   "3",
+   "4",
+   "D",
+   "指令最多占 2 页，读间接地址字再占 1 页，读真正操作数再占 1 页。看单条指令可能同时依赖多少页，代码段总长度不参与。"
+  ],
+  [
+   "内存映射文件",
+   "将一个普通文件以可读的共享映射方式映射到进程用户空间，采用按需调页。以下哪项正确？",
+   "映射建立后必须读完整个文件",
+   "进程因此可直接访问内核的任意缓冲区",
+   "若对应文件页已在页缓存中但进程尚无有效页表映射，首次读可能缺页却无须读盘",
+   "关闭文件描述符必然立即解除已有映射",
+   "C",
+   "mmap 先建立虚拟区间和文件偏移的关系。CPU 通过用户虚拟地址访问，有权访问的物理页可与页缓存共用。缺少映射时，即使文件页已在内存，也可能触发缺页。"
+  ],
+  [
+   "文件链接",
+   "普通文件 F 只有两个硬链接 a、b，进程还打开了 F 一次，无其他引用。按 Unix 语义依次删除 a、删除 b、关闭描述符，何时可回收文件数据块？",
+   "删除 a 后",
+   "删除 b 后立刻",
+   "关闭最后的描述符后",
+   "必须等进程终止",
+   "C",
+   "链接计数从 2 变 1 再变 0，但已打开的描述符仍引用文件。最后关闭后才可回收。反过来，若先关闭且文件名仍在，仅关闭不会让链接计数减 1。"
+  ],
+  [
+   "信号量顺序",
+   "容量为 N 的共享缓冲区用 empty、full 表示空位和产品数，mutex 保护缓冲区。消费者执行 P(full) 再 P(mutex)。哪种生产者代码在进入临界区后，又执行了可能阻塞的空位申请，从而可能死锁？",
+   "P(mutex)；P(empty)；放入；V(mutex)；V(full)",
+   "P(empty)；P(mutex)；放入；V(mutex)；V(full)",
+   "P(empty)；P(mutex)；放入；V(full)；V(mutex)",
+   "P(empty)；P(mutex)；放入；遗漏 V(mutex)，仅 V(full)",
+   "A",
+   "缓冲区满时，生产者先拿 mutex 再等 empty，消费者有产品也拿不到锁，无法取出并释放空位。D 会因不释放锁出错，成因是漏掉 V(mutex)。B、C 都能完成。"
+  ],
+  [
+   "时钟开销",
+   "一段 100 ms 的运行区间内，时钟中断间隔从 10 ms 缩到 1 ms。每次处理开销固定为 5 μs，区间左开右闭，从时刻 0 启动计时，时间片始终 50 ms，无其他事件。增加的时钟中断处理开销是多少？",
+   "50 μs",
+   "450 μs",
+   "500 μs",
+   "0",
+   "B",
+   "原来 10 次，后来 100 次，多 90 次，90×5=450 μs。即使进程切换次数一样，中断进入、计时和返回仍消耗 CPU 时间。"
+  ],
+  [
+   "分组交换",
+   "三段链路速率依次为 100、10、100 Mbit/s，采用存储转发，连续发送 5 个 1000 B 分组。忽略传播、首部和处理时延。最后一位到达终点需多久？",
+   "4.00 ms",
+   "4.16 ms",
+   "4.80 ms",
+   "0.96 ms",
+   "B",
+   "单个分组依次耗时 0.08、0.8、0.08 ms，首包到达需 0.96 ms。其后每 0.8 ms 到一个，合计 0.96+4×0.8=4.16 ms。瓶颈段可以在中间。"
+  ],
+  [
+   "以太网退避",
+   "共享式半双工以太网，时隙为 51.2 μs。某帧第 4 次碰撞后，下一次重传前随机退避的最长时间与期望时间分别为多少 μs？",
+   "819.2、409.6",
+   "768、409.6",
+   "768、384",
+   "819.2、384",
+   "C",
+   "r 等概率取 0 到 2⁴−1，即 0～15，最大 15，均值 7.5。问本次退避，无须累加之前的等待。"
+  ],
+  [
+   "滑动窗口",
+   "序号字段为 4 位。GBN 的最大发送窗口和收发窗口等大的 SR 的最大发送窗口分别是多少？",
+   "15、8",
+   "16、8",
+   "15、15",
+   "8、8",
+   "A",
+   "GBN 接收窗口为 1，发送窗口至多 2⁴−1。SR 为区分新旧帧，收发窗口之和不超过 16，二者等大时各至多 8。"
+  ],
+  [
+   "最长前缀匹配",
+   "路由器有四项 172.16.0.0/16→甲，172.16.64.0/18→乙，172.16.96.0/19→丙，172.16.112.0/21→丁。目的地址 172.16.121.3 的下一跳为谁？",
+   "甲",
+   "乙",
+   "丙",
+   "丁",
+   "C",
+   "/19 的 96～127 覆盖 121。/21 的 112～119 不覆盖。先筛出能匹配的项，再从中选前缀最长的。"
+  ],
+  [
+   "路由协议",
+   "下列哪一组合同时正确描述 OSPF 的适用范围、交换信息和封装？",
+   "AS 间，自治系统路径，TCP",
+   "AS 内，完整路由表，UDP",
+   "AS 内，链路状态，UDP",
+   "AS 内，链路状态，直接用 IP 封装",
+   "D",
+   "OSPF 可在 AS 内划分区域，运行最短路径算法，直接封装在 IP 中。邻居之间交换距离向量的是 RIP，使用 UDP。BGP 传递可达性和路径属性，使用 TCP。"
+  ],
+  [
+   "ARP 与跨网转发",
+   "H 和服务器 S 分属不同子网，H 走默认网关 G，局域网为以太网，无 NAT，ARP 缓存为空。H 发往 S 的首个 IP 数据报所封装的以太网帧，其目的 MAC 和目的 IP 分别是谁的？",
+   "S、S",
+   "G 的本地接口、S",
+   "G 的本地接口、G",
+   "广播、S",
+   "B",
+   "H 先用广播 ARP 请求解析下一跳 G 的 MAC。随后载有目标 IP 数据报的帧单播给 G。题目问的是数据帧，别把 ARP 请求帧当作它。"
+  ],
+  [
+   "TCP 序号",
+   "A 主动连接，初始序号 999，SYN 不携数据。连接建立后 A 连续发 900 B，随后单独发送 FIN。B 按序收到全部数据和 FIN 后的确认号是多少？",
+   "1899",
+   "1900",
+   "1901",
+   "1902",
+   "C",
+   "SYN 消耗 1，首数据字节编号 1000。900 B 编号到 1899，FIN 的序号为 1900，也消耗 1，所以确认 1901。纯 ACK 不消耗序号。"
+  ],
+  [
+   "HTTP 往返时间",
+   "同一服务器的 HTML 引用 4 张小图。DNS 已缓存，忽略传输与处理时延，不计 TLS 和关闭，无已有连接。使用一条持久 TCP 连接及 HTTP/1.1 流水线请求，取完页面至少要多少 RTT？",
+   "3",
+   "5",
+   "6",
+   "10",
+   "A",
+   "建立连接 1 RTT，获取 HTML 1 RTT，解析后并发排出同一连接上的四个请求，共 1 RTT。持久非流水是 6 RTT，串行非持久是 10 RTT。"
+  ]
+ ],
+ "big": [
+  [
+   41,
+   13,
+   "单链表原地重排",
+   "带头结点的非循环单链表 L 有 n 个数据结点，结点类型为 struct Node { int data; Node *next; };。把原序号为奇数的结点按原顺序排在前面，原序号为偶数的结点按逆序排在后面。序号从 1 开始。仅允许修改指针，不申请新结点，不改 data。\n例如 a→b→c→d→e→f 应变为 a→c→e→f→d→b。\n（1）说明算法思想和处理一个结点时必须先保存什么。（3 分）\n（2）用 C 或 C++ 写出函数，要求 O(n) 时间、O(1) 辅助空间。（8 分）\n（3）给出 n=0 和 n=5 的结果及复杂度。（2 分）",
+   "（1）留下原头结点，维护奇数链的尾指针 tail 和偶数链的首指针 even。奇数尾插保序，偶数头插逆序。先用 next 保存尚未处理的后继，再改 p 的指针。分组依据是位置，不能看 data 的奇偶。\n（2）C++ 实现\n§void reorder(Node *L) {\n    Node *p = L->next, *tail = L, *even = nullptr;\n    bool odd = true;\n    while (p != nullptr) {\n        Node *next = p->next;\n        if (odd) {\n            tail->next = p;\n            tail = p;\n            tail->next = nullptr;\n        } else {\n            p->next = even;\n            even = p;\n        }\n        odd = !odd;\n        p = next;\n    }\n    tail->next = even;\n}§\n处理 a、b、c、d 后，第一条链为 a→c，第二条链为 d→b，下一步从 e 开始。最后拼接一次即可。建议给分为遍历及保存后继 2 分、两条链各 2 分、正确拼接和边界 2 分。\n（3）空表仍为空表，只有头结点。五个结点得到 a→c→e→d→b。每个结点只访问一次，时间 O(n)，额外空间 O(1)。"
+  ],
+  [
+   42,
+   10,
+   "4 阶 B 树的两种删除结果",
+   "一棵 4 阶 B 树如下，图中略去查找失败的外部结点。所有关键字不同，根按第 1 层计。采用先删后调整的算法，发生下溢时能借先借，合并时包含父结点的分隔关键字。\n§                [40]\n            /          \\\n          [20]         [60]\n         /    \\       /    \\\n       [10]  [30]  [50,55] [70]§\n（1）非根关键字结点容量上下限各多少？有三层关键字结点的 4 阶 B 树至少有多少个关键字？（2 分）\n（2）在原树上删除 40，明确用前驱替换，画出每次合并后的树。（4 分）\n（3）仍从原树出发，改用后继替换，画出删除 40 后的树并说明高度为何不同。（2 分）\n（4）在第（2）问最终结果上继续删除 70，给出根及各孩子。（2 分）",
+   "（1）下限 ⌈4/2⌉−1=1，上限 4−1=3。三层最少每个结点 1 键，每个非底层结点 2 孩子，共 1+2+4=7 键。\n（2）前驱是左子树最大键 30。先把根改成 30，再从底层删 30。空结点的同父左邻 [10] 无富余，不能跨父结点向 [50,55] 借。拉下 20 第一次合并。\n§              [30]\n           /        \\\n         [ ]        [60]\n          |         /   \\\n       [10,20]  [50,55] [70]§\n左内部结点下溢，右兄弟 [60] 也只有 1 键。把根键 30 拉下，与两个孩子合并，旧根变空，让唯一孩子接替根。\n§           [30,60]\n          /   |    \\\n     [10,20][50,55][70]§\n（3）后继是 50。底层 [50,55] 删除 50 后还有 55，无下溢。根为 [50]，第二层仍为 [20]、[60]，第三层依次为 [10]、[30]、[55]、[70]。此时高 3，前驱方案高 2。\n（4）右孩子空，中间孩子有富余。父键 60 下移，55 上移，根变为 [30,55]，孩子依次为 [10,20]、[50]、[60]。"
+  ],
+  [
+   43,
+   12,
+   "数组跨页、TLB 与 Cache",
+   "某机按字节编址，虚拟地址 32 位，物理地址 24 位，页大小 4 KiB。TLB 有 16 项、4 路组相联，VPN 低位选组。数据 Cache 采用物理地址，数据区 128 B，2 路组相联，块长 32 B，LRU。单级页表常驻，页表访问绕过数据 Cache。\nint a[4][16] 按行连续存储，int 为 4 B，首虚拟地址 00002FC0H。虚页 2、3 均已驻留，分别映射到物理页框 05H、09H。仅考虑数组的读访问，忽略预取和其他干扰。对比两种遍历，每次开始前 TLB 和 Cache 均空。\n甲：i 从 0 到 3，内层 j 从 0 到 15，读 a[i][j]。\n乙：j 从 0 到 15，内层 i 从 0 到 3，读 a[i][j]。\n（1）求 TLB 标记位数、Cache 标记位数。（2 分）\n（2）求 a[1][3] 的虚拟地址、物理地址和 Cache 组号。（3 分）\n（3）两种遍历各发生几次 TLB 缺失、几次缺页？分别算 Cache 命中率。（5 分）\n（4）若改为同容量全相联 LRU，乙的 Cache 命中率变成多少？（2 分）",
+   "（1）页内偏移 12 位。TLB 共 4 组，占 2 位，Tag=32−12−2=18 位。Cache 共 128/(2×32)=2 组，块内 5 位，组号 1 位，Tag=24−5−1=18 位。两者碰巧相等，取位来源不同。\n（2）相对偏移 (1×16+3)×4=76=4CH。虚拟地址 0000300CH，VPN=3，页内偏移 00CH。换页框后为 00900CH。物理地址右移 5 位后最低位为 0，组号 0。\n（3）每行 64 B，首行正好用完虚页 2 的最后 64 B。其余三行在虚页 3。两页均驻留，且 TLB 能同时容纳两个翻译。甲乙各缺失 2 次，缺页均为 0 次。\n甲每块 8 个 int，8 块各冷缺失 1 次，命中 56/64=87.5%。\n乙第 0～7 列每列都按顺序读四行的前半块，它们都在第 0 组。记为 A、B、C、D。两路只能留两个，读完一列剩 C、D，下一列读 A、B 又把 C、D 挤掉。第 8～15 列对第 1 组重复同一过程，64 次全部缺失，命中率 0。\n（4）全相联可以同时保留 4 个块。第 0 列和第 8 列各缺失 4 次，其余都命中，命中率 87.5%。"
+  ],
+  [
+   44,
+   11,
+   "数据通路与流水线相关",
+   "某机按字节编址，32 位定长指令，采用 IF、ID、EX、MEM、WB 五段单发射顺序流水线。每段一拍，I、D Cache 分离且全命中，WB 前半拍写，ID 后半拍读。ALU 结果在 EX 末可用，装入结果在 MEM 末可用。有到 EX 的完整转发，另有到存储指令 MEM 段写数据端的转发。\nEX 的 B 口由 Bsel 控制，0 选寄存器值，1 选扩展立即数。Wsel 为 0 选 ALU 结果，1 选存储器读数。RegWr、MemWr 高电平有效。访存立即数为 12 位带符号字节偏移。R1=00001000H。\n§I1   LW   R2, -4(R1)\nI2   ADD  R3, R2, R4\nI3   SW   R3, 0(R1)\nI4   AND  R6, R7, R8§\n（1）求顺序取指的 PC 增量、I1 的立即数扩展结果和有效地址。（3 分）\n（2）按 Bsel、Wsel、RegWr、MemWr 的顺序写出三类指令 LW、ADD、SW 的控制值，无关项写 X。（3 分）\n（3）指出哪对相邻指令引起停顿，整个序列从空到最后一条完成需几拍？（3 分）\n（4）不改变程序结果调换顺序，最少几拍？假定无异常。（2 分）",
+   "（1）32 位是 4 字节，PC 增量 4。−4 的 12 位补码为 FFCH，扩展成 FFFFFFFCH。有效地址 00000FFCH。\n（2）先写指令的动作，再从结果反推选择信号。\n§         Bsel  Wsel  RegWr  MemWr\nLW         1     1     1      0\nADD        0     0     1      0\nSW         1     X     0      1§\nSW 的 ALU 也要用立即数算地址。R3 的数据另走写存储器的线路。RegWr=0，写回多路选择器的输出无人使用，故 Wsel 任意。\n（3）I1 第 4 拍末才拿到数。I2 原本第 4 拍初就要算，差一拍。I2→I3 虽然有 RAW 相关，但有写数据转发，不再停顿。\n§拍号   1 2 3 4 5 6 7 8 9\nI1     F D E M W\nI2       F D - E M W\nI3         F - D E M ·\nI4             F D E M W§\nF、D、E、M、W 依次表示五段，横线为冻结，点为不写回。总计 4+4+1=9 拍。\n（4）I1、I4、I2、I3。独立 AND 填空，I2 第 5 拍进入 EX，转发来得及，4+4=8 拍。"
+  ],
+  [
+   45,
+   7,
+   "两个消费者都要读每份数据",
+   "一个进程 P 循环生成记录，依次写入容量为 2 的环形缓冲区 B[0..1]。进程 A 和 C 都必须按生成顺序各读每条记录一次。两者可同时只读同一槽。只有当二者都已把该条记录复制到私有空间后，P 才能覆盖该槽。复制完成后的私有处理不能占用槽位。三个进程可以任意快慢运行。\n（1）能否每写入一条记录就对同一个 full 连续执行两次 V，让 A、C 各 P 一次？给出反例。（1 分）\n（2）只使用信号量、局部变量及缓冲区，写出初始化及三个进程的伪代码。要求允许 P 连续写两条，允许较快读者先读下一条。（5 分）\n（3）写出 P 在准备第 3 条记录时可能等待的具体条件。（1 分）",
+   "（1）不能。信号量许可没有指定接收者。若 A 运行很快，C 一直没被调度，A 可能连续取走两个许可，第二次甚至会读到还没生产的槽。\n（2）每个槽为每个读者分别设“可读”和“已读”信号量。初始化时两名读者都不欠任何槽的读取确认。\n§semaphore readyA[2] = {0,0}, readyC[2] = {0,0};\nsemaphore doneA[2]  = {1,1}, doneC[2]  = {1,1};\n\n生产者 P                         读者 A\ni = 0                            j = 0\nwhile true:                      while true:\n    x = 生成记录()                   P(readyA[j])\n    P(doneA[i])                     a = 复制(B[j])\n    P(doneC[i])                     V(doneA[j])\n    B[i] = x                        j = (j+1) % 2\n    V(readyA[i])                    处理(a)\n    V(readyC[i])\n    i = (i+1) % 2\n\n读者 C\nk = 0\nwhile true:\n    P(readyC[k])\n    c = 复制(B[k])\n    V(doneC[k])\n    k = (k+1) % 2\n    处理(c)§\n初值与含义 1 分，生产者 2 分，两位读者各 1 分。只有一个写者，复制时允许并发读，协议已排除读写同槽冲突，不需要再加全局互斥锁。\n（3）第三条回到槽 0。P 要等 A、C 分别完成对第一条的复制。若 A 已经复制完第二条而 C 尚未复制第一条，P 等的是 doneC[0]。"
+  ],
+  [
+   46,
+   8,
+   "文件映射、缺页与最后一次回收",
+   "某系统采用 Unix 文件语义，页和盘块均为 4 KiB。普通文件 F 大小为 25 KiB，无空洞，inode 号 300，含 5 个直接地址项和一个一次间接地址项，盘块号 4 B。F 只有硬链接 /a/x 与 /b/y，父目录已有足够空间，删除目录项不会缩减目录占用的块数。\n进程 P 通过 /a/x 只读打开 F，将文件偏移 16 KiB 起的连续 8 KiB 以只读共享方式映射到用户虚拟地址 00400000H 起，映射本身持有文件引用。随后立即关闭描述符。另一个进程依次删除 /a/x、/b/y。不计其他文件引用。此时 P 首次读 00401020H，最后进程 P 解除映射。\n（1）关闭、第一次删除、第二次删除后，硬链接计数分别为多少？P 此时还能否读？（2 分）\n（2）该地址对应文件内多少字节的偏移？若 inode 和页表已驻留，目标页未建立有效映射，所需文件数据及间接索引块均未缓存，无预读，无换出，读取该字节需访问几个文件相关盘块？（3 分）\n（3）指出两次删除和最终解除映射分别需要修改哪些目录项、位图及其他关键元数据。（3 分）",
+   "（1）依次 2、1、0。close 只撤销描述符引用。两个名字都消失后，已有映射仍持有文件引用，因此 P 仍然能读。其他进程无法再用这两个旧名字打开原文件。\n（2）相对映射起点偏移 1020H=4128 B。加上映射的文件起始偏移 16384 B，共 20512 B=5020H，逻辑块号 5，块内 32 B。第 0～4 块走直接地址，第 5 块走一次间接。缺页处理先读索引块，再读目标块，合计 2 块。一次缺页可以引起两次盘块读取。\n（3）先从 /a 删 x，再从 /b 删 y，修改父目录相关属性与 inode 300 的链接计数。此阶段不回收文件盘块和 inode。解除映射时撤销映射及相关页表项，使对应 TLB 项失效，释放最后引用。此时回收 ⌈25/4⌉=7 个数据块和 1 个一次间接索引块，把磁盘块位图相应 8 位清零，在 inode 位图把编号 300 对应位清零。保留父目录和 inode 表所在盘块。"
+  ],
+  [
+   47,
+   9,
+   "跨网发送、IPv4 分片与 TCP",
+   "以太网主机 H 为 192.168.10.70/26，默认网关接口为 192.168.10.65。服务器 S 为 192.168.10.135/26，经过一台路由器可达，无 NAT。H 所在链路 MTU 为 1500 B，路由器转发至 S 的链路 MTU 为 620 B。IPv4 首部和 TCP 首部各 20 B，无选项，允许分片。\nH 建立 TCP 连接时自己的初始序号为 4000，SYN 不带数据。建立后 H 首次发送一个含 1460 B 应用数据的 TCP 段，路由器按每片尽量大进行分片。S 按序收到全部分片且无其他数据。忽略丢包。\n（1）求 H 所在子网的网络地址和广播地址。若 H 的 ARP 缓存中没有网关的表项，H 应解析哪个 IP 的 MAC？（3 分）\n（2）分别写出各片 IP 总长度、MF 和片偏移字段值。后续片是否再附加 TCP 首部？（3 分）\n（3）S 对全部数据的累计确认号是多少？若 H 收到该 ACK 后已无在途数据，cwnd=4 MSS，MSS=1460 B，rwnd=3000 B，最多可立即再发多少字节应用数据？（3 分）",
+   "（1）/26 使地址每 64 个一组，70 落在 64～127，网络地址 192.168.10.64，广播地址 192.168.10.127。S 跨网，解析网关本地接口 192.168.10.65 的 MAC。\n（2）原 IP 负载为 TCP 首部加应用数据，共 1480 B。每个非末片最多承载 ⌊(620−20)/8⌋×8=600 B。\n§分片    IP 负载    IP 总长    MF    偏移字段\n 1       600         620       1       0\n 2       600         620       1      75\n 3       280         300       0     150§\n偏移只累计先前的 IP 负载并除以 8。第一片包含原 TCP 首部，其余片不添加 TCP 首部。三片标识相同，目的主机的 IP 层先重组。\n（3）首字节编号 4001，累计确认 4001+1460=5461。分片未增加 TCP 数据。可发上限 min(4×1460,3000)−0=3000 B，即两个整段加 80 B。"
+  ]
+ ],
+ "notes": [
+  [
+   "硬件识别什么，内核接手后做什么",
+   "把用户态切换、键盘中断、MMU 权限放在一起考查。把每一步的执行者和执行时刻写在一起。",
+   "用户态写内存 → MMU 依据当前特权级、读写或取指类型及映射权限检查 → 不允许就由硬件触发异常 → CPU 保存必要的返回状态并转入异常入口 → 内核判断是合法的写时复制，还是越权访问。权限由内核设置，由硬件在访问时执行检查。\n外设可在指令执行期间发请求。按 408 常用模型，CPU 在指令边界检查可响应的外中断。若原来在用户态，进入服务程序前硬件已完成特权级转换。若原来在内核态，仍可在内核态处理中断。服务程序保存必要的其余现场、搬运或确认数据、唤醒等待者。\n阻塞读键盘时，进程先因无数据阻塞。中断程序把字符放进内核缓冲区，唤醒进程使它就绪。该进程再次获得 CPU，在内核态继续系统调用，将数据复制到用户缓冲区，最后返回用户态。一次中断可以全程没有进程切换。",
+   [
+    23,
+    24,
+    25,
+    32
+   ]
+  ],
+  [
+   "TLB、页表、Cache 分开算",
+   "旧页框号、缺页与 Cache 缺失容易混淆。先写虚页号，再看有效位，最后拼物理地址。",
+   "VPN=虚拟地址整除页大小。页内偏移=虚拟地址对页大小取余。页框号只替换 VPN 部分。TLB 组数=项数÷路数。低位选组时，VPN=Tag×组数+组号。无效的 TLB 项即使有旧 Tag 或旧页框号也不能用。\nTLB 未命中且页表存在位为 1，可填入翻译，无须调页。有效映射缺失可能引发缺页；若文件页在页缓存里，建立映射即可。Cache 缺失只说明目标块未命中该级 Cache。物理地址 Cache 的组号=(物理地址÷块大小向下取整) mod 组数。\n连续 L 字节从页内偏移 d 开始，占 ⌈(d+L)/页大小⌉ 页。算末级页表张数时，数所有不同的上级索引组合。虚页 511 和 512 相邻，却可能需要两张末级页表。",
+   [
+    17,
+    27,
+    28,
+    43
+   ]
+  ],
+  [
+   "从指令功能倒推数据通路",
+   "分析译码器、MUX、RegWr 和扩展控制时，先明确指令功能。最实用的做法是先写目的地。",
+   "寄存器读端从多个寄存器值里选一个，用 MUX。写端从多个寄存器里使能一个，用译码器和写使能。RegWr 决定是否写，目的寄存器选择信号决定写谁，写回选择信号决定写什么。SW 要算地址和写内存，RegWr=0，写回数据来源无关。\n控制位可以复用有两种原因。其一是输出没被使用。其二是下游只看部分位，例如 32 位移位器只看低 5 位，符号扩展和零扩展只改高位。先看图，再判断移位量是否确实经过扩展器。三种不同的有效扩展操作需至少 2 个控制位。\nISA 包括指令编码、寻址、可见寄存器、异常和中断等软件可见规则。流水级数、单总线或多总线、阵列乘法器和微程序等属于实现。按字节编址只给出地址单位。PC 顺序增量看指令字节数。",
+   [
+    12,
+    16,
+    18,
+    21,
+    44
+   ]
+  ],
+  [
+   "峰值、实际传送率和 CPI",
+   "每次传送的字节数由总线和传送方式决定。先给每个数补单位。",
+   "峰值带宽=时钟频率×每周期传送次数×每次传送字节数。题给 MT/s 时它已包含倍频，只乘每次字节数。一次突发的有效传输率=有效数据量÷从发地址到数据传完的总时间。第 4 到第 7 拍含首尾共 4 拍。非突发若每次都独立发地址、等准备、收数据，三段开销要一起重复。\n五段单发射执行 n 条指令，从空到完成用 n+4+额外停顿拍数。判断转发能否解决相关，比较前一条结果最早在哪一拍末产生，以及后一条在哪一拍初要用。先后时刻相撞就得停。时钟中断次数、调度次数、上下文切换次数也应分开统计。",
+   [
+    15,
+    19,
+    20,
+    32,
+    44
+   ]
+  ],
+  [
+   "文件有名字、打开引用和映射引用",
+   "关闭文件对链接计数的影响和 mmap 的访问权限常被混淆。这两处可以合成一道大题。",
+   "目录项放在父目录的数据块中。硬链接增加一个名字和 inode 链接计数。unlink 删一个名字，close 释放打开引用，munmap 撤销映射。Unix 文件最后一个名字消失后，已打开的描述符或有效映射仍可继续使用。等最后引用消失再回收。\n访问文件偏移=映射文件起点+用户地址−映射区起始虚拟地址。mmap 允许用户通过有权限的用户虚拟地址访问相应物理页。页缓存中的页可以映射给进程，内核虚拟地址仍受保护。\n问读取一个字节时，只沿一条寻址路径计数。问回收时，把数据块和所有已分配的各级索引块都算上。inode 位图释放槽位，磁盘块位图释放盘块。inode 表所在块通常保留。",
+   [
+    29,
+    30,
+    46
+   ]
+  ],
+  [
+   "B 树、散列和链表都要验证边界",
+   "重点检查根关键字删除、逻辑删除和头结点的前驱。先画最容易打破结论的例子。",
+   "m 阶 B 树非根关键字结点至少 ⌈m/2⌉−1 键，最多 m−1 键。内部删除先替换，再去底层真正删除。只能向同父相邻兄弟借，经父键旋转。合并会让父结点少一个键。根最后一个键消失且只剩一个孩子时才降高。\n开放定址遇删除标记继续查。禁止重复时，先记第一处删除槽，继续探查，确认关键字不存在后再复用。失败平均探测长度按可能的初始地址加权。问槽位探测与问有效关键字比较要分别算。\n链表先保存后继，再改指针。非循环带头双链表的头结点有前驱字段，值为 NULL。循环双链表头结点的前驱通常是尾结点。写完算法用空表、唯一数据结点、尾结点验证。",
+   [
+    1,
+    4,
+    5,
+    41,
+    42
+   ]
+  ],
+  [
+   "信号量必须表达谁等谁",
+   "近年同步题常把业务顺序和互斥资源叠在一起。先画谁完成后谁才能继续。",
+   "一个许可由任一等待者取走。必须让两位指定读者分别读一次时，每位读者各有独立的可读许可。允许下一轮覆盖前，生产者还需收齐两份完成通知。初值取决于第一轮谁能先行动。\n互斥信号量管同一资源能不能同时使用，计数信号量管还剩多少个位置或任务。生产者应在持有缓冲区互斥锁之前申请空位，否则缓冲区满时可能阻止消费者腾出空间。",
+   [
+    31,
+    45
+   ]
+  ],
+  [
+   "网络分层计量",
+   "先区分交换时延、退避时隙和路由协议的适用范围。网络大题优先核对每个长度是否含首部。",
+   "等长分组连续发，存储转发、无其他流量时，总耗时=首包在各链路发送时间之和+(包数−1)×最慢链路单包发送时间+各段传播时延之和。退避次数 k 取 min(碰撞次数,10)，随机数为 0 到 2ᵏ−1。\nIP 总长含自身首部，片偏移按原 IP 负载的 8 B 单位计。TCP 只按数据字节和 SYN、FIN 编序。ACK 表示下一期待字节，当前最多新发 min(cwnd,rwnd) 减未确认字节数，最低为 0。跨网时目的 MAC 通常属于下一跳，目的 IP 在无 NAT 时保持为终点。",
+   [
+    33,
+    34,
+    36,
+    38,
+    39,
+    47
+   ]
+  ]
+ ]
+};
+const $=id=>document.getElementById(id),q=[null,...data.mc.map(([title,stem,a,b,c,d,right,answer],i)=>({n:i+1,title,stem,opts:[a,b,c,d],right,answer,pts:2})),...data.big.map(([n,pts,title,stem,answer])=>({n,pts,title,stem,answer}))],all=q.slice(1).map(t=>t.n),order=[23,24,25,17,27,43,18,12,44,15,16,19,20,32,29,30,46,4,42,5,1,41,31,45,33,38,39,47,13,14,21,22,26,28,2,3,6,7,8,9,10,11,34,35,36,37,40];
+const subjects=['数据结构','计算机组成原理','操作系统','计算机网络'],sub=n=>n>=41?Math.floor((n-41)/2):n<=11?0:n<=22?1:n<=32?2:3;
+const key='408-practice-2027-v1',chars='ABCD';
+let s={};try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+let mode='notes',note=0,num=23,list=order;
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='答题记录保存在当前浏览器'}catch{$('save').textContent='当前环境仅保留本次打开期间的进度'}}
+function esc(t){return String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function fmt(t){return t.split('§').map((z,i)=>i%2?'<pre>'+esc(z)+'</pre>':z.trim()?'<p>'+esc(z.trim())+'</p>':'').join('')}
+function checked(n){return !!s[n]?.seen}
+function wrong(n){return checked(n)&&(n<=40?s[n].pick!==q[n].right:s[n].mark!=null&&s[n].mark<q[n].pts)}
+function points(n){return !checked(n)?0:n<=40?(wrong(n)?0:2):s[n]?.mark||0}
+function score(){let count=all.filter(checked).length;$('score').innerHTML='已核对 '+count+' / 47　 ·　得分 '+all.reduce((a,i)=>a+points(i),0)+' / 150<progress value="'+count+'" max="47"></progress>'}
+function btn(label,action,cls=''){return '<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'}
+function change(m){mode=m;list=m==='exam'?all:m==='big'?order.filter(i=>i>40):m==='review'?order.filter(i=>wrong(i)||s[i]?.star):order;num=list.find(i=>!checked(i))||list[0];draw(true)}
+function view(n){if(mode==='notes'||!list.includes(n)){mode='prio';list=order}num=n;draw(true)}
+function tonote(i){mode='notes';note=i;draw(true)}
+function draw(top=false){
+ save();score();$('tools').innerHTML=[['notes','重点先学'],['prio','按薄弱点做题'],['exam','按卷面顺序'],['big','只做综合题'],['review','错题与收藏']].map(([v,k])=>btn(k,"change('"+v+"')",v===mode?'sel':'')).join('')+'<small class="sp">单选自动判分 · 综合题自评</small>';
+ if(mode==='notes'){let [title,why,body,qs]=data.notes[note];$('side').innerHTML='<div id="nav">'+data.notes.map(([t],i)=>btn((i+1)+'　'+['中断与异常','访存与地址转换','ISA 与控制信号','总线与流水线','文件与映射','数据结构边界','同步与互斥','网络分层计算'][i],'tonote('+i+')',note===i?'sel':'')).join('')+'</div>';
+ $('display').innerHTML='<article class="note"><span class="pill">优先级 '+(note+1)+' / 8</span><h2>'+esc(title)+'</h2><div class="intro">'+esc(why)+'</div>'+body.split(String.fromCharCode(10)).map(t=>'<p>'+esc(t)+'</p>').join('')+'<div class="sep"><b>用对应预测题检验</b><div class="links">'+qs.map(i=>btn(i+' · '+q[i].title,'view('+i+')')).join('')+'</div></div><div class="bar">'+(note?btn('上一组','tonote('+(note-1)+')'):'')+(note<7?btn('下一组','tonote('+(note+1)+')','dark'):btn('开始练习',"change('prio')",'dark'))+'</div></article>'
+ }else{
+ $('side').innerHTML='<div id="grid">'+list.map(i=>btn(i,'view('+i+')',i===num?'sel':wrong(i)?'todo':checked(i)?'done':'')).join('')+'</div><div class="strip">深绿为当前题，浅绿为已核对，橙色为失分题。</div>'+subjects.map((t,i)=>'<div class="stat strip">'+t+'<b>'+all.filter(n=>sub(n)===i).reduce((a,n)=>a+points(n),0)+' / '+[45,45,35,25][i]+'</b></div>').join('');
+ if(num==null){$('display').innerHTML='<article>暂时没有错题或收藏。'+btn('回到练习',"change('prio')")+'</article>';return}
+ let a=q[num],r=s[num]||{},idx=list.indexOf(num),small=num<=40,html='<article><span class="pill">'+subjects[sub(num)]+' · '+a.pts+' 分</span>　<small>本组 '+(idx+1)+' / '+list.length+'</small><h2>'+num+'. '+a.title+'</h2>'+fmt(a.stem);
+ if(small)html+=a.opts.map((v,k)=>'<button '+(r.seen?'disabled ':'')+'class="opt '+(r.seen?(a.right===chars[k]?'y':r.pick===chars[k]?'n':''):r.pick===chars[k]?'sel':'')+'" onclick="pick('+k+')"><b>'+chars[k]+'</b><span>'+esc(v)+'</span></button>').join('');
+ else html+='<textarea aria-label="作答" oninput="state().draft=this.value;save()" placeholder="可在纸上演算，或在这里写下答案。">'+esc(r.draft||'')+'</textarea>';
+ html+='<div class="bar">'+(r.seen?btn('重新作答','retry()'):btn(small&&r.pick?'提交并核对':'查看解析','reveal()','dark'))+btn(r.star?'★ 已收藏':'☆ 收藏','star()')+'</div>';
+ if(r.seen){html+='<div class="answer"><b>'+(small?(r.pick?(r.pick===a.right?'答对了':'你选了 '+r.pick):'未选答案')+'　正确答案 '+a.right:'参考答案与建议给分')+'</b>'+fmt(a.answer);
+ if(!small)html+='<label>本题自评　<select onchange="grade(this.value)"><option value="">选择分数</option>'+Array.from({length:a.pts+1},(_,i)=>'<option '+(r.mark===i?'selected':'')+' value="'+i+'">'+i+' 分</option>').join('')+'</select></label>';
+ html+='</div>'}
+ html+='<div class="bar">'+(idx?btn('上一题','view('+list[idx-1]+')'):'')+(idx+1<list.length?btn('下一题　→','view('+list[idx+1]+')','dark'):btn('复盘错题',"change('review')",'dark'))+'</div></article>';
+ $('display').innerHTML=html
+ }
+ if(top){if(innerWidth<741&&mode!=='notes')$('display').scrollIntoView();else window.scrollTo(0,0)}
+}
+function state(){return s[num]??={}}
+function pick(k){state().pick=chars[k];draw()}
+function star(){state().star=!state().star;draw()}
+function reveal(){state().seen=true;draw()}
+function grade(v){state().mark=v===''?null:Number(v);draw()}
+function retry(){let r=state();r.seen=false;delete r.mark;delete r.pick;draw()}
+function resetAll(){if(confirm('清除本卷的作答、评分及收藏？')){s={};note=0;change('notes')}}
+function printAll(k){$('paper').innerHTML='<h1>408　'+['考前预测卷 · 150 分 · 180 分钟','预测卷答案与解析','八组重点知识'][k]+'</h1>'+(k===2?data.notes.map(([t,w,b,ns],i)=>'<section><h2>'+(i+1)+'　'+t+'</h2>'+fmt(b)+'对应题号　'+ns.join('、')+'</section>').join(''):all.map(i=>{let a=q[i];return '<section class="'+(i>40?'big':'')+'"><b>'+i+'. '+a.title+'（'+a.pts+' 分）'+(k&&i<=40?'　'+a.right:'')+'</b>'+fmt(k?a.answer:a.stem)+(!k&&a.opts?a.opts.map((o,j)=>'<div>'+chars[j]+'. '+esc(o)+'</div>').join(''):'')+'</section>'}).join(''));window.print()}
+$('history').innerHTML=['43 寄存器读写与取指，44 磁盘和 DMA，45 inode，46 线程同步','20 非突发读块，43 数组与 Cache，46 键盘输入，47 TCP','20 突发带宽，42 散列，43～44 指令与通路，45 分页，46 同步','16 ISA，20 MT/s，43 数组与分页，44 除法异常，45 同步，46 地址空间','24 虚拟存储，28 页表，43～44 指令与数据通路，45 调度，46 文件，47 TCP'].map((t,i)=>'<p><a href="https://shuatigo.com/exams/408/years/'+(2022+i)+'/preview" target="_blank" rel="noreferrer">'+(2022+i)+' 年真题</a>　'+t+'</p>').join('');
+draw()
+</script></html>
